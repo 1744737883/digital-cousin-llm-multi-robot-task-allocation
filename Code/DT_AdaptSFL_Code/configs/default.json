@@ -1,0 +1,74 @@
+{
+  "experiment": {
+    "name": "DT-AdaptSFL",
+    "dataset": "cifar10",
+    "distribution": "iid",
+    "model": "vgg16",
+    "classes": 10,
+    "n_clients": 20,
+    "seed": 2026
+  },
+  "training": {
+    "batch_size": 16,
+    "learning_rate": 0.0005,
+    "momentum": 0.0,
+    "weight_decay": 0.0,
+    "max_aggregation_interval": 20,
+    "evaluation_interval_rounds": 20
+  },
+  "data": {
+    "dirichlet_alpha": 0.3,
+    "iid_equal_partition": true,
+    "num_seeds": 5
+  },
+  "topology": {
+    "edge_servers": 4,
+    "dts_per_edge": 5,
+    "central_servers": 1
+  },
+  "resources": {
+    "physical_compute_range_tflops": [1.0, 2.0],
+    "central_server_tflops": 20.0,
+    "edge_server_tflops": 8.0,
+    "max_dt_per_edge": 5
+  },
+  "network": {
+    "physical_uplink_range_mbps": [75.0, 80.0],
+    "device_downlink_mbps": 370.0,
+    "edge_central_mbps": 400.0,
+    "device_edge_mbps": 60.0,
+    "one_way_protocol_delay_ms": 1.0,
+    "aggregation_throughput_mb_s": 500.0
+  },
+  "dt": {
+    "incremental_payload_mb": 4.0,
+    "refresh_each_window": false,
+    "input_perturbation_sigma": 0.0,
+    "gradient_bias_bound": 0.01
+  },
+  "convergence": {
+    "smoothness_beta": 1.0,
+    "gradient_variance": 0.01,
+    "participation_bias_scale": 0.01,
+    "epsilon": 0.05,
+    "prefix_second_moment_by_cut": {
+      "1": 1.0,
+      "2": 2.0,
+      "3": 3.0,
+      "4": 4.0,
+      "5": 5.0
+    }
+  },
+  "planner": {
+    "search_budget": 50000,
+    "nominal_horizon_windows": 4,
+    "max_horizon_windows": 16
+  },
+  "model": {
+    "max_cut": 5
+  },
+  "ablation": {
+    "fixed_interval": 10,
+    "fixed_cut": 3
+  }
+}

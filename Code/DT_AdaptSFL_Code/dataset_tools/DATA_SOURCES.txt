@@ -1,0 +1,25 @@
+CIFAR-10
+URL: https://cave.cs.toronto.edu/kriz/cifar-10-python.tar.gz
+MD5: c58f30108f718f92721af3b95e74349a
+Training images: 50000
+Test images: 10000
+Classes: 10
+Image size: 32 x 32 RGB
+
+CIFAR-100
+URL: https://cave.cs.toronto.edu/kriz/cifar-100-python.tar.gz
+MD5: eb9058c3a382ffc7106e4002c42a8d85
+Training images: 50000
+Test images: 10000
+Classes: 100
+Image size: 32 x 32 RGB
+
+Reference
+Alex Krizhevsky, Learning Multiple Layers of Features from Tiny Images, 2009.
+Dataset homepage: https://www.cs.toronto.edu/~kriz/cifar.html
+
+Preparation
+1. python scripts/download_cifar.py --root ./data
+2. python scripts/make_partitions.py --root ./data --output ./partitions --clients 20 --alpha 0.3
+
+The CIFAR archives are not included in this preparation package. The download script retrieves the original files and checks their MD5 digests before extraction.
